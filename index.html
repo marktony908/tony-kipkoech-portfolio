@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tony Kipkoech - Software Engineer & Cloud Engineer specializing in scalable solutions and cloud infrastructure">
+    <meta name="keywords" content="Tony Kipkoech, Software Engineer, Cloud Engineer, Web Developer, AWS, Azure, Python, JavaScript">
+    <meta name="author" content="Tony Kipkoech">
+    <title>Tony Kipkoech | Software & Cloud Engineer Portfolio</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #2ecc71;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0,0,0,0.1);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-dark: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--gradient-primary);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Header Section */
+        header {
+            background: var(--gradient-dark);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .profile-section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid var(--primary-color);
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--white);
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Navigation */
+        nav {
+            background: #34495e;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+            border-bottom: 4px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #e9ecef;
+            border-left: 6px solid var(--primary-color);
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-left-color: var(--accent-color);
+        }
+
+        .skill-category h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-icon {
+            font-size: 1.5rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.8rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .skill-category li::before {
+            content: '✓';
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .skill-category li:hover {
+            color: var(--primary-color);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .project-image {
+            height: 220px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: var(--light-bg);
+            color: var(--secondary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .view-project {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .view-project:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Elevator Pitch */
+        .pitch-content {
+            background: var(--light-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            border-left: 6px solid var(--primary-color);
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .pitch-content::before {
+            content: '"';
+            font-size: 6rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-family: serif;
+        }
+
+        .pitch-content p {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+            background: linear-gradient(120deg, rgba(52, 152, 219, 0.1) 0%, rgba(52, 152, 219, 0.1) 100%);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: var(--gradient-dark);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e9ecef;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .send-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .send-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 0;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0 1rem;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .skills-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .pitch-content {
+                padding: 2rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+                font-size: 2.5rem;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            80% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .cta-button:hover {
+            animation: bounce 0.6s;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="./images/tony-kipkoech.jpg" alt="Tony Kipkoech - Software Engineer" onerror="this.style.display='none'; this.parentElement.innerHTML='TK';">
+                </div>
+                <h1>Tony Kipkoech</h1>
+                <p class="tagline">Software Engineer & Cloud Engineer</p>
+                <p class="subtitle">Building scalable solutions in the cloud</p>
+                <a href="#contact" class="cta-button nav-link">Get In Touch</a>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#about" class="nav-link active">About</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#pitch" class="nav-link">Elevator Pitch</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="about" class="active">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>I'm <strong>Tony Kipkoech</strong>, a passionate Software Engineer and Cloud Engineer with expertise in building robust, scalable applications and cloud infrastructure. I specialize in modern development practices and cloud-native solutions that drive business value and innovation.</p>
+                        
+                        <p>My experience spans full-stack development, DevOps practices, and cloud architecture across multiple platforms. I'm committed to writing clean, maintainable code and implementing efficient CI/CD pipelines that enable rapid and reliable software delivery.</p>
+                        
+                        <p>With a focus on continuous learning and staying current with emerging technologies, I deliver cutting-edge solutions that meet evolving business needs while maintaining high standards of performance and security.</p>
+                    </div>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">99.9%</span>
+                            <span class="stat-label">Uptime Record</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3><span class="skill-icon">☁️</span>Cloud Technologies</h3>
+                        <ul>
+                            <li>Amazon Web Services (AWS)</li>
+                            <li>Microsoft Azure</li>
+                            <li>Docker & Kubernetes</li>
+                            <li>Serverless Architecture</li>
+                            <li>Infrastructure as Code (Terraform)</li>
+                            <li>Cloud Security & Monitoring</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3><span class="skill-icon">💻</span>Software Development</h3>
+                        <ul>
+                            <li>Python, JavaScript, Java</li>
+                            <li>React.js, Node.js</li>
+                            <li>RESTful APIs & GraphQL</li>
+                            <li>Database Design (SQL/NoSQL)</li>
+                            <li>Microservices Architecture</li>
+                            <li>Test-Driven Development</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h3><span class="skill-icon">🔧</span>DevOps & Tools</h3>
+                        <ul>
+                            <li>CI/CD Pipelines (Jenkins, GitLab)</li>
+                            <li>Git & Version Control</li>
+                            <li>Monitoring & Logging (ELK Stack)</li>
+                            <li>Agile/Scrum Methodologies</li>
+                            <li>Linux System Administration</li>
+                            <li>Security Best Practices</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="portfolio">
+                <h2>My Portfolio</h2>
+                <div class="portfolio-grid">
+                    <div class="project-card">
+                        <div class="project-image">☁️</div>
+                        <div class="project-content">
+                            <h3 class="project-title">Cloud Infrastructure Automation</h3>
+                            <p class="project-description">Designed and implemented automated cloud infrastructure using Terraform and AWS, reducing deployment time by 70% and improving system reliability with auto-scaling and disaster recovery.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">AWS</span>
+                                <span class="tech-tag">Terraform</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">Kubernetes</span>
+                            </div>
+                            <button class="view-project" onclick="showProject('cloud')">View Project Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">📱</div>
+                        <div class="project-content">
+                            <h3 class="project-title">Full-Stack Web Application</h3>
+                            <p class="project-description">Built a scalable e-commerce web application using React and Node.js with microservices architecture, serving 10,000+ users with 99.9% uptime and real-time analytics.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Redis</span>
+                            </div>
+                            <button class="view-project" onclick="showProject('webapp')">View Project Details</button>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">🔧</div>
+                        <div class="project-content">
+                            <h3 class="project-title">DevOps Pipeline Implementation</h3>
+                            <p class="project-description">Established comprehensive CI/CD pipelines using Jenkins and Docker, enabling automated testing, deployment, and monitoring for faster release cycles and improved code quality.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Jenkins</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">Git</span>
+                                <span class="tech-tag">ELK Stack</span>
+                            </div>
+                            <button class="view-project" onclick="showProject('devops')">View Project Details</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pitch">
+                <h2>My Elevator Pitch</h2>
+                <div class="pitch-content">
+                    <p>My name is <span class="highlight">Tony Kipkoech</span>, and I'm a Software Engineer and Cloud Engineer with expertise in building scalable applications and robust cloud infrastructure. I specialize in modern development practices, cloud-native solutions, and DevOps methodologies that drive business innovation.</p>
+                    
+                    <p>I'm skilled in <span class="highlight">cloud technologies like AWS and Azure, full-stack development with modern frameworks, and implementing efficient DevOps practices</span>. My top three strengths are problem-solving complex technical challenges, continuous learning and adaptation, and delivering high-quality solutions under pressure. What makes me stand out is my ability to bridge the gap between development and operations, creating seamless deployment pipelines and architecting resilient cloud solutions.</p>
+                    
+                    <p>As a Software and Cloud Engineer, I can bring value by helping your organization <span class="highlight">build scalable applications, optimize cloud infrastructure, implement robust CI/CD processes, and ensure system reliability and security</span>, ultimately leading to faster time-to-market and improved operational efficiency.</p>
+                    
+                    <p>I am seeking an opportunity to contribute these skills in a dynamic, innovation-focused technology role, and I would love to discuss how I can support your team's strategic goals and technical excellence.</p>
+                    
+                    <p>With me, you'll gain a versatile engineer ready to tackle complex challenges, drive technological excellence, and deliver solutions that scale with your business growth.</p>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p>Ready to collaborate on your next project? I'm always excited to discuss new opportunities and how I can contribute to your team's success.</p>
+                        
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <div>
+                                <strong>Email</strong><br>
+                                <a href="mailto:kipkoechtony510@gmail.com" style="color: #fff;">kipkoechtony510@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <div>
+                                <strong>Phone</strong><br>
+                                <a href="tel:+254745469498" style="color: #fff;">+254 745 469 498</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <div>
+                                <strong>Location</strong><br>
+                                Nairobi, Kenya
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <span class="contact-icon">💼</span>
+                            <div>
+                                <strong>Availability</strong><br>
+                                Open to opportunities
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3>Send Me a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <input type="text" id="subject" name="subject" required placeholder="What's this about?">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project or opportunity..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="send-btn">
+                                <span class="btn-text">Send Message</span>
+                                <div class="loading" id="loading">
+                                    <div class="spinner"></div>
+                                </div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Tony Kipkoech. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com/marktony908" target="_blank" title="GitHub">💻</a>
+                <a href="#" title="LinkedIn">💼</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="mailto:kipkoechtony510@gmail.com" title="Email">📧</a>
+            </div>
+            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">
+                Deployed on GitHub Pages | Always ready for new challenges
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation functionality with smooth transitions
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                navLinks.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Show corresponding section with animation
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+
+                // Smooth scroll to top of content
+                document.querySelector('nav').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Enhanced form submission with validation and feedback
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            const sendBtn = document.querySelector('.send-btn');
+            const btnText = document.querySelector('.btn-text');
+            const loading = document.getElementById('loading');
+            
+            // Validate form
+            const name = formData.get('name').trim();
+            const email = formData.get('email').trim();
+            const subject = formData.get('subject').trim();
+            const message = formData.get('message').trim();
+            
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Show loading state
+            sendBtn.disabled = true;
+            btnText.style.display = 'none';
+            loading.style.display = 'block';
+            
+            // Simulate form submission (replace with actual API call)
+            try {
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Success feedback
+                alert(`Thank you, ${name}! Your message has been sent successfully. I'll get back to you within 24 hours.`);
+                form.reset();
+                
+                // Analytics tracking (placeholder)
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'contact_form_submit', {
+                        'event_category': 'engagement',
+                        'event_label': subject
+                    });
+                }
+                
+            } catch (error) {
+                alert('Sorry, there was an error sending your message. Please try again or contact me directly via email.');
+            } finally {
+                // Reset button state
+                sendBtn.disabled = false;
+                btnText.style.display = 'inline';
+                loading.style.display = 'none';
+            }
+        });
+
+        // Email validation helper
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Project details modal functionality
+        function showProject(projectType) {
+            const projects = {
+                cloud: {
+                    title: 'Cloud Infrastructure Automation',
+                    details: 'This project involved designing a complete cloud infrastructure solution using AWS services including EC2, RDS, S3, and CloudFormation. Implemented auto-scaling, load balancing, and disaster recovery mechanisms. The solution reduced deployment time from 4 hours to 30 minutes and improved system availability to 99.9%.',
+                    technologies: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'CloudFormation', 'Lambda'],
+                    achievements: ['70% reduction in deployment time', '99.9% system uptime', 'Automated disaster recovery', 'Cost optimization of 40%']
+                },
+                webapp: {
+                    title: 'Full-Stack Web Application',
+                    details: 'Developed a comprehensive e-commerce platform with user authentication, payment processing, inventory management, and real-time analytics. The application handles high traffic with efficient caching strategies and database optimization.',
+                    technologies: ['React', 'Node.js', 'MongoDB', 'Redis', 'Stripe API', 'Socket.IO'],
+                    achievements: ['Serving 10,000+ active users', 'Real-time inventory tracking', 'Secure payment processing', 'Mobile-responsive design']
+                },
+                devops: {
+                    title: 'DevOps Pipeline Implementation',
+                    details: 'Created a comprehensive CI/CD pipeline that automates code testing, building, and deployment across multiple environments. Integrated security scanning, performance monitoring, and automated rollback capabilities.',
+                    technologies: ['Jenkins', 'Docker', 'Git', 'ELK Stack', 'SonarQube', 'Prometheus'],
+                    achievements: ['Automated testing and deployment', '50% faster release cycles', 'Zero-downtime deployments', 'Comprehensive monitoring']
+                }
+            };
+
+            const project = projects[projectType];
+            if (project) {
+                const modalContent = `
+                    <div style="background: white; padding: 2rem; border-radius: 15px; max-width: 600px; margin: 2rem auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem;">${project.title}</h3>
+                        <p style="margin-bottom: 1.5rem; line-height: 1.6;">${project.details}</p>
+                        
+                        <h4 style="color: #3498db; margin-bottom: 0.5rem;">Technologies Used:</h4>
+                        <p style="margin-bottom: 1.5rem;">${project.technologies.join(', ')}</p>
+                        
+                        <h4 style="color: #3498db; margin-bottom: 0.5rem;">Key Achievements:</h4>
+                        <ul style="margin-bottom: 1.5rem;">
+                            ${project.achievements.map(achievement => `<li>${achievement}</li>`).join('')}
+                        </ul>
+                        
+                        <button onclick="this.parentElement.parentElement.remove()" style="background: #3498db; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer;">Close</button>
+                    </div>
+                `;
+                
+                const modal = document.createElement('div');
+                modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 1rem;';
+                modal.innerHTML = modalContent;
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.remove();
+                });
+                
+                document.body.appendChild(modal);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !href.startsWith('#contact') && !href.startsWith('#about') && !href.startsWith('#portfolio') && !href.startsWith('#pitch')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe skill categories and project cards
+        document.querySelectorAll('.skill-category, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add typing effect to tagline
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect on load
+        window.addEventListener('load', () => {
+            const tagline = document.querySelector('.tagline');
+            const originalText = tagline.textContent;
+            typeWriter(tagline, originalText, 150);
+        });
+
+        // Add scroll-to-top functionality
+        const scrollButton = document.createElement('button');
+        scrollButton.innerHTML = '↑';
+        scrollButton.style.cssText = `
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #3498db;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+        `;
+
+        scrollButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.body.appendChild(scrollButton);
+
+        // Show/hide scroll button
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollButton.style.opacity = '1';
+                scrollButton.style.pointerEvents = 'all';
+            } else {
+                scrollButton.style.opacity = '0';
+                scrollButton.style.pointerEvents = 'none';
+            }
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        document.querySelector('a[href="#about"]').click();
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        document.querySelector('a[href="#portfolio"]').click();
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        document.querySelector('a[href="#pitch"]').click();
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        document.querySelector('a[href="#contact"]').click();
+                        break;
+                }
+            }
+        });
+
+        // Add performance monitoring
+        if ('performance' in window) {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const perfData = performance.getEntriesByType('navigation')[0];
+                    if (perfData && perfData.loadEventEnd - perfData.loadEventStart > 3000) {
+                        console.log('Page load time: ' + (perfData.loadEventEnd - perfData.loadEventStart) + 'ms');
+                    }
+                }, 0);
+            });
+        }
+
+        console.log('🚀 Tony Kipkoech Portfolio loaded successfully!');
+        console.log('💼 Contact: kipkoechtony510@gmail.com');
+        console.log('📱 Phone: +254 745 469 498');
+        console.log('🎯 Use Alt+1-4 for quick navigation');
+    </script>
+
+    <!-- SEO and Social Media Meta Tags -->
+    <meta property="og:title" content="Tony Kipkoech - Software & Cloud Engineer">
+    <meta property="og:description" content="Professional portfolio of Tony Kipkoech, experienced Software Engineer and Cloud Engineer specializing in scalable solutions and cloud infrastructure.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/3498db/ffffff?text=Tony+Kipkoech+Portfolio">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tony Kipkoech - Software & Cloud Engineer">
+    <meta name="twitter:description" content="Building scalable solutions in the cloud. Expert in AWS, Azure, full-stack development, and DevOps practices.">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tony Kipkoech",
+        "jobTitle": "Software Engineer & Cloud Engineer",
+        "description": "Experienced software engineer and cloud engineer specializing in scalable applications and cloud infrastructure",
+        "email": "kipkoechtony510@gmail.com",
+        "telephone": "+254745469498",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Nairobi",
+            "addressCountry": "Kenya"
+        },
+        "sameAs": [
+            "mailto:kipkoechtony510@gmail.com"
+        ],
+        "knowsAbout": [
+            "Software Engineering",
+            "Cloud Computing",
+            "AWS",
+            "Azure",
+            "DevOps",
+            "Python",
+            "JavaScript",
+            "React",
+            "Node.js"
+        ]
+    }
+    </script>
+</body>
+</html>
